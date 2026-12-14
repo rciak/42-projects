@@ -1,9 +1,24 @@
 #include <iostream>
+#include <string>
 
 using std::cout;
+using std::string;
 using std::endl;
 
-int main ()
+int main (int argc, char* argv[])
 {
-	std::cout << "Hello World!" << std::endl;
+	string s;
+	
+	if (argc == 1 + 0)
+	{
+		cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *" << endl;
+		return (0);
+	}
+	s = "";
+	for (int i = 1; i < argc; i++)
+		s.append(argv[i]);
+	for (string::size_type j = 0; j < s.size(); j++)
+		s[j] = toupper(s[j]);
+	cout << s << endl;
+	return (0);
 }
