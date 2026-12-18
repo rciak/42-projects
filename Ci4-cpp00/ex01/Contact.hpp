@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:02:52 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/18 09:40:13 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/18 19:56:56 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,31 +15,29 @@
 
 # include <string>
 
-using std::string;
-
-typedef struct s_name
-{
-	string	first;
-	string	last;
-	string	nick;
-}	t_name;
-
 class Contact
 {
+	public:
+		struct Name
+		{
+			std::string	first;
+			std::string	last;
+			std::string	nick;
+		};
+
 	private:
-		t_name	name;
-		string	phone;
-		string	secret;
+		Name						_name;
+		std::string					_phone;
+		std::string					_secret;
 
 	public:
-		void	set_name(const string &first,
-							const string &last,
-							const string &nick);
-		void	set_phone(const string &phone);
-		void	set_secret(const string &secret);
-		t_name	get_name();
-		string	get_phone();
-		string	get_secret();
+		const Name&					getName() const;
+		const std::string&			getPhone() const;
+		const std::string&			getSecret() const;
+		void						setName(const Name name);
+		void						setPhone(const std::string& phone);
+		void						setSecret(const std::string& secret);
+		void						print() const;
 };
 
 #endif
