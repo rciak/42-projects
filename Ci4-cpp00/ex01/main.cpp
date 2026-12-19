@@ -6,18 +6,20 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 09:28:15 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/18 21:01:03 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/19 23:42:17 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <iostream>
 #include "PhoneBook.hpp"
 #include "Contact.hpp"
+#include <iostream>
+# include <iomanip>
 
 using std::string;
 using std::cout;
-using std::endl;
+using std::getline;
 using std::cin;
+using std::endl;
 
 // REMARK: Helper functions in Anonymous name space are only accessible
 //   by functions in the same translation unit / file,
@@ -34,7 +36,7 @@ void	read_entry(string& s, const string& what)
 {
 	cout << "Please enter " << what ;
 	cout.flush();
-	cin >> s;
+	getline(cin, s);
 }
 
 void	record_entries(Contact &cn)
@@ -61,7 +63,7 @@ int main()
 	Contact			contact;
 
 	print_welcome_message();
-	for (size_t j = 0; j < 3; j++)
+	for (size_t j = 0; j < 1; j++)
 	{
 		record_entries(contact);
 		phonebook.add(contact);

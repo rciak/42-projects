@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:02:52 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/18 19:56:56 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/19 21:58:08 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,6 @@ class Contact
 		void						setName(const Name name);
 		void						setPhone(const std::string& phone);
 		void						setSecret(const std::string& secret);
-		void						print() const;
 };
 
 #endif
