@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:32:02 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 19:00:35 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 23:14:44 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,17 +64,6 @@ void PhoneBook::_print(const size_t i, const Contact &contact) const
 	_print_entry (contact.getName().first, "|");
 	_print_entry (contact.getName().last,  "|");
 	_print_entry (contact.getName().nick,  "");
-	cout << endl;
-}
-
-void PhoneBook::_print_full(const size_t choice, const Contact& contact) const
-{
-	cout << setw(_print_col_width) << choice <<    "|";
-	_print_entry (contact.getName().first, "|");
-	_print_entry (contact.getName().last,  "|");
-	_print_entry (contact.getName().nick,  "");
-	_print_entry (contact.getPhone(),      "|");
-	_print_entry (contact.getSecret(),     "");
 	cout << endl;
 }
 

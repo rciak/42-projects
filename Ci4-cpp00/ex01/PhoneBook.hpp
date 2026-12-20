@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:03:34 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 18:13:18 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 23:14:32 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@ class PhoneBook
 	void	_print_table_headline() const;
 	void	_print_table_headline_underline() const;
 	void	_print(const size_t i, const Contact& contact) const;
-	void	_print_full(const size_t choice, const Contact& contact) const;
 
  private:
 	std::size_t			_i_next;
