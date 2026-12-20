@@ -6,10 +6,9 @@
 #    By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/15 16:53:15 by reciak            #+#    #+#              #
-#    Updated: 2026/12/18 09:39:54 by reciak           ###   ########.fr        #
+#    Updated: 2026/12/20 19:47:17 by reciak           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
-
 
 BANNER  := $\
 ****************************************************************************\n$\
@@ -52,7 +51,6 @@ endif
 ifeq ($(DEBUG), 1)
 	CXXFLAGS := $(filter-out -Werror,$(CXXFLAGS))
 endif
-$(info $(CXXFLAGS))
 
 SRCS  = $(addprefix $(SRC_DIR)/,$(SRCS_NAMES))
 OBJS  = $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(SRCS))
