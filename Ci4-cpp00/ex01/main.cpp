@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 09:28:15 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/19 23:42:17 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 14:16:49 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,59 +16,66 @@
 # include <iomanip>
 
 using std::string;
-using std::cout;
-using std::getline;
 using std::cin;
+using std::cout;
+using std::cerr;
 using std::endl;
 
-// REMARK: Helper functions in Anonymous name space are only accessible
+////////////////////////////////////////////////////////////////////////////////
+// main - and helpers
+////////////////////////////////////////////////////////////////////////////////
+//
+// REMARK: Helper functions in anonymous name space are only accessible
 //   by functions in the same translation unit / file,
 //   cf. static helper functions in C.
-namespace {
-
-void	print_welcome_message()
+namespace
 {
-	cout << "Welcome to phony tony likely created by a .PHONY tar "
-		"after quite some coding war.\n\n";
-}
+	void	print_welcome_message()
+	{
+		cout << "Welcome to phony tony likely created by a .PHONY tar "
+			"after quite some coding war.\n";
+	}
 
-void	read_entry(string& s, const string& what)
-{
-	cout << "Please enter " << what ;
-	cout.flush();
-	getline(cin, s);
-}
-
-void	record_entries(Contact &cn)
-{
-	Contact::Name	name;
-	string			phone;
-	string			secret;
-
-	read_entry(name.first, "first name:     ");
-	read_entry(name.last,  "last name:      ");
-	read_entry(name.nick,  "nick name:      ");
-	read_entry(phone,      "phone number:   ");
-	read_entry(secret,     "darkest secret: ");
-	cn.setName(name);
-	cn.setPhone(phone);
-	cn.setSecret(secret);
-}
-
+	string	choose()
+	{
+		string	action;
+		cout << endl;
+		cout << "Please enter one of: ADD, SEARCH, EXIT - ";
+		if (!getline(cin, action))
+			throw(std::runtime_error(
+				"choose: getline ended before enter was pressed. "
+				"(CTRL + D or issue with piped input?"));
+		return (action);
+	}
 } // anonymous namespace
 
 int main()
 {
-	PhoneBook		phonebook;
-	Contact			contact;
-
+	PhoneBook	phonebook;
+	Contact		contact;
+	string		action;
+	
 	print_welcome_message();
-	for (size_t j = 0; j < 1; j++)
+	try
 	{
-		record_entries(contact);
-		phonebook.add(contact);
-		cout << endl;
-	};
-	phonebook.search();
+		do
+		{
+			action = choose();
+			if (action == "ADD")
+			{
+				contact.record();
+				phonebook.add(contact);
+			}
+			else if (action == "SEARCH")
+				phonebook.search();
+		} while (action != "EXIT");
+	}
+	catch (const std::runtime_error& error)
+	{
+		cerr << endl;
+		cerr << "--- \n";
+		cerr << "Stopping - " << error.what() << endl;
+		return (1);
+	}
 	return (0);
 }

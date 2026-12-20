@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:32:02 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 00:44:39 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 14:19:07 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,14 @@ using std::setw;
 using std::endl;
 using std::size_t;
 
-void PhoneBook::print_entry(const string& pre,
-							const string& ori,
-							const string& suf) const
+PhoneBook::PhoneBook():
+	_i_next(0), _occupied(0), _print_col_width(10) {}
+
+////////////////////////////////////////////////////////////////////////////////
+// _print_entry
+////////////////////////////////////////////////////////////////////////////////
+
+void PhoneBook::_print_entry(const string& ori, const string& suf) const
 {
 	string modified;
 
@@ -36,18 +41,21 @@ void PhoneBook::print_entry(const string& pre,
 	cout << setw(_print_col_width) << modified << suf;
 }
 
-void PhoneBook::print(size_t i, Contact &contact) const
+////////////////////////////////////////////////////////////////////////////////
+// _print
+////////////////////////////////////////////////////////////////////////////////
+
+
+void PhoneBook::_print(size_t i, Contact &contact) const
 {
 	cout << setw(_print_col_width) << i <<    "|";
-	print_entry ("", contact.getName().first, "|");
-	print_entry ("", contact.getName().last,  "|");
-	print_entry ("", contact.getName().nick,  "");
-	// print_entry ("", contact.getPhone(),      "|");
-	// print_entry ("", contact.getSecret(),     "|");
+	_print_entry (contact.getName().first, "|");
+	_print_entry (contact.getName().last,  "|");
+	_print_entry (contact.getName().nick,  "");
+	// _print_entry (contact.getPhone(),      "|");
+	// _print_entry (contact.getSecret(),     "|");
 	cout << endl;
 }
-
-PhoneBook::PhoneBook(): _i_next(0), _occupied(0), _print_col_width(10) {}
 
 void PhoneBook::add(const Contact &cn)
 {
@@ -61,24 +69,40 @@ void PhoneBook::add(const Contact &cn)
 		this->_occupied++;
 }
 
-void PhoneBook::search()
+////////////////////////////////////////////////////////////////////////////////
+// search
+////////////////////////////////////////////////////////////////////////////////
+
+void PhoneBook::_print_table_headline()
 {
 	cout << endl;
-	cout << endl;
-	print_entry ("", "index",          "|");
-	print_entry ("", "first name",     "|");
-	print_entry ("", "last name",      "|");
-	print_entry ("", "nickname",       "");
-//	print_entry ("", "darkest secret", "|");
-	cout << endl;
-	print_entry ("", "----------",     "+");
-	print_entry ("", "----------",     "+");
-	print_entry ("", "----------",     "+");
-	print_entry ("", "----------",     "");
-	cout << endl;
+	_print_entry ("index",          "|");
+	_print_entry ("first name",     "|");
+	_print_entry ("last name",      "|");
+	_print_entry ("nickname",       "");
+}
 
+void PhoneBook::_print_table_headline_underline()
+{
+	cout << endl;
+	_print_entry ("----------",     "+");
+	_print_entry ("----------",     "+");
+	_print_entry ("----------",     "+");
+	_print_entry ("----------",     "");
+	cout << endl;
+}
+
+void PhoneBook::search()
+{
+	if (this->_occupied == 0)
+	{
+		cout << "No entries yet!\n";
+		return ;
+	}
+	_print_table_headline();
+	_print_table_headline_underline();
 	for (size_t i = 0; i < this->_occupied; i++)
-		print(i, this->_contacts[i]);
+		_print(i, this->_contacts[i]);
 }
 
 
