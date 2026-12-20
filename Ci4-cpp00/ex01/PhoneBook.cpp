@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:32:02 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 16:56:16 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 18:18:45 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 using std::string;
 using std::cin;
 using std::cout;
+using std::right;
 using std::setw;
 using std::endl;
 using std::size_t;
@@ -54,13 +55,12 @@ void PhoneBook::_print_entry(const string& ori, const string& suf) const
 		modified.resize(_print_col_width);
 		modified[_print_col_width - 1] = '.';
 	}
-//	modified.insert(0, pre).append(suf);
-	cout << setw(_print_col_width) << modified << suf;
+	cout << right << setw(_print_col_width) << modified << suf;
 }
 
 void PhoneBook::_print(const size_t i, const Contact &contact) const
 {
-	cout << setw(_print_col_width) << i <<    "|";
+	cout << right <<setw(_print_col_width) << i <<    "|";
 	_print_entry (contact.getName().first, "|");
 	_print_entry (contact.getName().last,  "|");
 	_print_entry (contact.getName().nick,  "");
