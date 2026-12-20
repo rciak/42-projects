@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 09:28:15 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 14:16:49 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 14:24:06 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ namespace
 		if (!getline(cin, action))
 			throw(std::runtime_error(
 				"choose: getline ended before enter was pressed. "
-				"(CTRL + D or issue with piped input?"));
+				"(CTRL + D or issue with piped input?)"));
 		return (action);
 	}
 } // anonymous namespace
