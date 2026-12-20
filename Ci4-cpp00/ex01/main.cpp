@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 09:28:15 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 14:24:06 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 15:23:41 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,14 +38,17 @@ namespace
 
 	string	choose()
 	{
-		string	action;
+		string	act;
 		cout << endl;
 		cout << "Please enter one of: ADD, SEARCH, EXIT - ";
-		if (!getline(cin, action))
+		if (!getline(cin, act))
+			throw(std::runtime_error(
+				"choose: problem with getline"));
+		if (cin.eof())
 			throw(std::runtime_error(
 				"choose: getline ended before enter was pressed. "
 				"(CTRL + D or issue with piped input?)"));
-		return (action);
+		return (act);
 	}
 } // anonymous namespace
 

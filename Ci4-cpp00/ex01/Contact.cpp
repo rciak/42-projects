@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:23:37 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 14:24:01 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 15:29:49 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,9 @@ namespace
 		cout.flush();
 		if (!getline(cin, s))
 			throw(std::runtime_error(
+				"read_entry: problem with getline"));
+		if (cin.eof())
+			throw(std::runtime_error(
 				"read_entry: getline ended before enter was pressed. "
 				"(CTRL + D or issue with piped input?)"));
 	}
@@ -116,5 +119,4 @@ void	Contact::record()
 	read_entry(this->_name.nick,  "nick name:      ");
 	read_entry(this->_phone,      "phone number:   ");
 	read_entry(this->_secret,     "darkest secret: ");
-	cout << endl;
 }
