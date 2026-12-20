@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:32:02 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 18:18:45 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 19:00:35 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,7 @@ bool PhoneBook:: _select_number(size_t& choice) const
 
 	cout << endl;
 	cout << "Please select index between 0 and " << _occupied - 1 << ": ";
-	if (!getline(cin, input))
+	if (!getline(cin, input) && !cin.eof())
 		throw(std::runtime_error("_select_number: problem with getline"));
 	if (cin.eof())
 		throw(std::runtime_error(

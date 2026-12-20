@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 09:28:15 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 18:03:39 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 18:57:11 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ namespace
 		string	act;
 		cout << endl;
 		cout << "Please enter one of: ADD, SEARCH, EXIT - ";
-		if (!getline(cin, act))
+		if (!getline(cin, act) && !cin.eof())
 			throw(std::runtime_error("choose: problem with getline"));
 		if (cin.eof())
 			throw(std::runtime_error(

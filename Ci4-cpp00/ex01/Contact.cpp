@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:23:37 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 17:43:44 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 19:00:16 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ namespace
 	{
 		cout << "Please enter " << what;
 		cout.flush();
-		if (!getline(cin, s))
+		if (!getline(cin, s) && !cin.eof())
 			throw(std::runtime_error("read_entry: problem with getline"));
 		if (cin.eof())
 			throw(std::runtime_error(
