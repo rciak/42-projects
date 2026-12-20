@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:32:02 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 15:32:08 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 16:56:16 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 # include <iomanip>
 
 using std::string;
+using std::cin;
 using std::cout;
 using std::setw;
 using std::endl;
@@ -24,38 +25,8 @@ PhoneBook::PhoneBook():
 	_i_next(0), _occupied(0), _print_col_width(10) {}
 
 ////////////////////////////////////////////////////////////////////////////////
-// _print_entry
+// add
 ////////////////////////////////////////////////////////////////////////////////
-
-void PhoneBook::_print_entry(const string& ori, const string& suf) const
-{
-	string modified;
-
-	modified = ori;
-	if (modified.length() > _print_col_width)
-	{
-		modified.resize(_print_col_width);
-		modified[_print_col_width - 1] = '.';
-	}
-//	modified.insert(0, pre).append(suf);
-	cout << setw(_print_col_width) << modified << suf;
-}
-
-////////////////////////////////////////////////////////////////////////////////
-// _print
-////////////////////////////////////////////////////////////////////////////////
-
-
-void PhoneBook::_print(size_t i, Contact &contact) const
-{
-	cout << setw(_print_col_width) << i <<    "|";
-	_print_entry (contact.getName().first, "|");
-	_print_entry (contact.getName().last,  "|");
-	_print_entry (contact.getName().nick,  "");
-	// _print_entry (contact.getPhone(),      "|");
-	// _print_entry (contact.getSecret(),     "|");
-	cout << endl;
-}
 
 void PhoneBook::add(const Contact &cn)
 {
@@ -73,7 +44,41 @@ void PhoneBook::add(const Contact &cn)
 // search
 ////////////////////////////////////////////////////////////////////////////////
 
-void PhoneBook::_print_table_headline()
+void PhoneBook::_print_entry(const string& ori, const string& suf) const
+{
+	string modified;
+
+	modified = ori;
+	if (modified.length() > _print_col_width)
+	{
+		modified.resize(_print_col_width);
+		modified[_print_col_width - 1] = '.';
+	}
+//	modified.insert(0, pre).append(suf);
+	cout << setw(_print_col_width) << modified << suf;
+}
+
+void PhoneBook::_print(const size_t i, const Contact &contact) const
+{
+	cout << setw(_print_col_width) << i <<    "|";
+	_print_entry (contact.getName().first, "|");
+	_print_entry (contact.getName().last,  "|");
+	_print_entry (contact.getName().nick,  "");
+	cout << endl;
+}
+
+void PhoneBook::_print_full(const size_t choice, const Contact& contact) const
+{
+	cout << setw(_print_col_width) << choice <<    "|";
+	_print_entry (contact.getName().first, "|");
+	_print_entry (contact.getName().last,  "|");
+	_print_entry (contact.getName().nick,  "");
+	_print_entry (contact.getPhone(),      "|");
+	_print_entry (contact.getSecret(),     "");
+	cout << endl;
+}
+
+void PhoneBook::_print_table_headline() const
 {
 	cout << endl;
 	_print_entry ("index",          "|");
@@ -82,7 +87,7 @@ void PhoneBook::_print_table_headline()
 	_print_entry ("nickname",       "");
 }
 
-void PhoneBook::_print_table_headline_underline()
+void PhoneBook::_print_table_headline_underline() const
 {
 	cout << endl;
 	_print_entry ("----------",     "+");
@@ -92,8 +97,32 @@ void PhoneBook::_print_table_headline_underline()
 	cout << endl;
 }
 
-void PhoneBook::search()
+bool PhoneBook:: _select_number(size_t& choice) const
 {
+	string	input;
+
+	cout << endl;
+	cout << "Please select index between 0 and " << _occupied - 1 << ": ";
+	if (!getline(cin, input))
+		throw(std::runtime_error("_select_number: problem with getline"));
+	if (cin.eof())
+		throw(std::runtime_error(
+			"read_entry: getline ended before enter was pressed. "
+			"(CTRL + D or issue with piped input?)"));
+	cout << endl;
+	if (input.size() != 1)
+		return (false);
+	if (input.find_first_not_of("01234567") != string::npos)
+		return (false);
+	choice = input[0] - '0';
+	if (choice >= _occupied)
+		return (false);
+	return (true);
+}
+
+void PhoneBook::search() const
+{
+	size_t	choice;
 	if (this->_occupied == 0)
 	{
 		cout << "No entries yet!\n";
@@ -103,6 +132,7 @@ void PhoneBook::search()
 	_print_table_headline_underline();
 	for (size_t i = 0; i < this->_occupied; i++)
 		_print(i, this->_contacts[i]);
+	while (!_select_number(choice))
+		;
+	this->_contacts[choice].list();
 }
-
-

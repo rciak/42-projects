@@ -6,12 +6,13 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:23:37 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 15:29:49 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 17:43:44 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "Contact.hpp"
 # include <iostream>
+# include <iomanip>
 
 using std::string;
 using std::size_t;
@@ -19,6 +20,8 @@ using std::size_t;
 using std::cin;
 using std::cout;
 using std::endl;
+using std::setw;
+using std::left;
 
 ////////////////////////////////////////////////////////////////////////////////
 // Getters
@@ -100,11 +103,10 @@ namespace
 {
 	void	read_entry(string& s, const string& what)
 	{
-		cout << "Please enter " << what ;
+		cout << "Please enter " << what;
 		cout.flush();
 		if (!getline(cin, s))
-			throw(std::runtime_error(
-				"read_entry: problem with getline"));
+			throw(std::runtime_error("read_entry: problem with getline"));
 		if (cin.eof())
 			throw(std::runtime_error(
 				"read_entry: getline ended before enter was pressed. "
@@ -119,4 +121,22 @@ void	Contact::record()
 	read_entry(this->_name.nick,  "nick name:      ");
 	read_entry(this->_phone,      "phone number:   ");
 	read_entry(this->_secret,     "darkest secret: ");
+}
+
+////////////////////////////////////////////////////////////////////////////////
+// list()
+////////////////////////////////////////////////////////////////////////////////
+
+void	Contact::list() const
+{
+	size_t	len;
+	string	longest;
+
+	longest = "darkest secret";
+	len =  longest.length() + 2;
+	cout << left << setw(len) << "first name:"     << this->_name.first << endl;
+	cout << left << setw(len) << "last name:"      << this->_name.last  << endl;
+	cout << left << setw(len) << "nick name:"      << this->_name.nick  << endl;
+	cout << left << setw(len) << "phone number:"   << this->_phone      << endl;
+	cout << left << setw(len) << "darkest secret:" << this->_secret     << endl;
 }

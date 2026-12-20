@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 09:28:15 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 15:23:41 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 18:03:39 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,7 @@ namespace
 		cout << endl;
 		cout << "Please enter one of: ADD, SEARCH, EXIT - ";
 		if (!getline(cin, act))
-			throw(std::runtime_error(
-				"choose: problem with getline"));
+			throw(std::runtime_error("choose: problem with getline"));
 		if (cin.eof())
 			throw(std::runtime_error(
 				"choose: getline ended before enter was pressed. "
@@ -80,5 +79,6 @@ int main()
 		cerr << "Stopping - " << error.what() << endl;
 		return (1);
 	}
+	cout << endl;
 	return (0);
 }

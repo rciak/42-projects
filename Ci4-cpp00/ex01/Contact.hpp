@@ -6,7 +6,7 @@
 /*   By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:02:52 by reciak            #+#    #+#             */
-/*   Updated: 2026/12/20 12:11:51 by reciak           ###   ########.fr       */
+/*   Updated: 2026/12/20 16:51:36 by reciak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ class Contact
 
  public:
 	void				record();
+	void				list() const;
 
  private:
 	Name				_name;
