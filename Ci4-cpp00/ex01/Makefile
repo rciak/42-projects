@@ -6,7 +6,7 @@
 #    By: reciak <reciak@student.42vienna.com>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/15 16:53:15 by reciak            #+#    #+#              #
-#    Updated: 2026/12/20 19:47:17 by reciak           ###   ########.fr        #
+#    Updated: 2026/12/20 20:16:41 by reciak           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,7 +26,7 @@ OBJ_DIR  := obj
 # REMARK: The compile flag -std=c++98 should go along with -Wpedantic, cf. repo
 #   42-tmp_play/25_cpp__flags_cpp_standard
 CXX      := clang++
-CXXFLAGS := -std=c++98 -Wpedantic -Wall -Wextra -Werror
+CXXFLAGS := -std=c++98 -Wpedantic -Wall -Wextra -Werror -MMD -MP
 LDFLAGS  :=
 
 ifeq ($(DEBUG_PRINT), 1)
@@ -54,6 +54,7 @@ endif
 
 SRCS  = $(addprefix $(SRC_DIR)/,$(SRCS_NAMES))
 OBJS  = $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(SRCS))
+DEPS  = $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.d,$(SRCS))
 INCS := \
 
 SRCS_NAMES := \
@@ -90,6 +91,8 @@ $(NAME): $(OBJS)
 	@echo '🔗 LINKING'
 	$(strip $(CXX) $(OBJS) $(LDFLAGS) -o $(NAME))
 
+-include $(DEPS)
+
 $(OBJS): $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp $(INCS)
 	$(PRINT_BANNER_SINGLE_TIME)
 	$(PRE_COMPILE_SINGLE_TIME)
@@ -99,8 +102,9 @@ $(OBJS): $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp $(INCS)
 clean:
 	$(PRINT_BANNER_SINGLE_TIME)
 	@echo
-	@echo '🧹 REMOVING OBJECT FILES'
+	@echo '🧹 REMOVING OBJECT and DEPENDENCY FILES'
 	rm -fr $(OBJS)
+	rm -fr $(DEPS)
 	@if [ ! -d "$(OBJ_DIR)" ]; then \
 		: ; \
 	elif [ "$(OBJ_DIR)" = '.' ]; then \
